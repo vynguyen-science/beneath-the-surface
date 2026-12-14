@@ -1,0 +1,17 @@
+body {
+    background-color: #F7F2EB;
+    color: #392C29;
+    margin: 0;
+    padding: 0;
+    font-family: Georgia, serif;
+}
+
+h1 {
+    color: #722F37;
+    font-size: 80px;
+}
+
+p {
+    font-size: 28px;
+    font-style: italic;
+}
