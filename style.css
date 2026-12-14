@@ -45,6 +45,7 @@ h1 {
     display: block;
     width: 100%;
     height: auto;
+    mix-blend-mode: multiply;
 }
 
 @media (max-width: 700px) {
