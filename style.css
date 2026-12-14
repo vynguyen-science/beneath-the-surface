@@ -59,7 +59,30 @@ body {
         padding: 40px 20px 28px;
         text-align: center;
     }
+@media (min-width: 701px) {
+    .hero {
+        max-width: 1100px;
+        margin: 48px auto;
+        padding: 0 24px;
+    }
 
+    .hero-text {
+        padding: 40px 20px;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(48px, 5vw, 72px);
+    }
+
+    .hero-text p {
+        font-size: 28px;
+    }
+
+    .hero-image img {
+        max-width: 480px;
+        margin-left: auto;
+    }
+}
     .hero-text h1 {
         font-size: clamp(44px, 12vw, 76px);
     }
