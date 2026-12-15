@@ -293,14 +293,14 @@ h2 {
   padding: 0;
 }
 
-.topic-list li {
+.topic-list > li {
   counter-increment: topic;
   position: relative;
   padding: 1.5rem 0 1.5rem 3.5rem;
   border-top: 1px solid var(--line);
 }
 
-.topic-list li::before {
+.topic-list > li::before {
   content: counter(topic, decimal-leading-zero);
   position: absolute;
   left: 0;
@@ -385,4 +385,82 @@ h2 {
 
 .site-footer p {
   margin: 0;
+}
+
+/* =========================================
+   11. SCIENCE PAGE DETAILS
+   ========================================= */
+
+/* Three skin layers shown as stacked bands,
+   getting deeper in color like real skin layers */
+.layers {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.layer {
+  padding: 1.25rem 1.5rem;
+}
+
+.layer p {
+  margin: 0;
+}
+
+.layer-1 { background: rgba(114, 47, 55, 0.05); }
+.layer-2 { background: rgba(114, 47, 55, 0.10); }
+.layer-3 { background: rgba(114, 47, 55, 0.16); }
+
+.layer-name,
+.function-name {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin: 0 0 0.35rem !important;
+}
+
+/* Five functions of skin */
+.function-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.function-list li {
+  padding: 1rem 0 1rem 1.25rem;
+  border-left: 2px solid var(--line);
+  margin-bottom: 0.75rem;
+}
+
+.function-list li p {
+  margin: 0;
+}
+
+/* Sources and small note */
+.source-list a {
+  font-size: 0.95rem;
+}
+
+.page-body .note {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  color: var(--brown-soft);
+}
+
+/* Give the Science content more room on small phones */
+@media (max-width: 499px) {
+  .topic-list > li {
+    padding-left: 2.25rem;
+  }
+
+  .layer {
+    padding: 1rem;
+  }
+
+  .function-list li {
+    padding-left: 1rem;
+  }
 }
