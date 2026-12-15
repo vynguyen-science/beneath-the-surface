@@ -1,16 +1,16 @@
 /* =========================================
    1. COLOR & FONT SETTINGS (variables)
-   Change a value here and it updates everywhere.
    ========================================= */
 :root {
   --cream: #F7F2EB;
   --burgundy: #722F37;
   --brown: #392C29;
-  --brown-soft: rgba(57, 44, 41, 0.55);   /* lighter brown for upcoming nav items */
-  --line: rgba(114, 47, 55, 0.18);         /* thin burgundy divider lines */
+  --brown-soft: rgba(57, 44, 41, 0.55);
+  --line: rgba(114, 47, 55, 0.18);
 
   --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "DM Sans", Arial, sans-serif;
+  --font-body-vi: "Be Vietnam Pro", Arial, sans-serif;  /* full Vietnamese accent support */
 
   --max-width: 1100px;
 }
@@ -36,17 +36,35 @@ body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.7;
-  overflow-x: hidden;   /* safety net against sideways scrolling */
+  overflow-x: hidden;
+}
+
+/* Use a Vietnamese-friendly body font when the page is in Vietnamese */
+html[lang="vi"] body {
+  font-family: var(--font-body-vi);
+}
+
+button {
+  font: inherit;
 }
 
 img {
   display: block;
-  max-width: 100%;      /* never wider than its container */
-  height: auto;         /* keeps original proportions, no stretching */
+  max-width: 100%;
+  height: auto;
 }
 
 /* =========================================
-   3. CONTAINER (limits width to ~1100px)
+   3. LANGUAGE SWITCHING
+   Hides whichever language is not selected.
+   ========================================= */
+html[lang="en"] [lang="vi"],
+html[lang="vi"] [lang="en"] {
+  display: none !important;
+}
+
+/* =========================================
+   4. CONTAINER (limits width to ~1100px)
    ========================================= */
 .container {
   width: 100%;
@@ -56,7 +74,7 @@ img {
 }
 
 /* =========================================
-   4. HEADER & NAVIGATION
+   5. HEADER & NAVIGATION
    ========================================= */
 .site-header {
   border-bottom: 1px solid var(--line);
@@ -85,7 +103,7 @@ img {
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;      /* items wrap onto a new line on small screens */
+  flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
 }
 
@@ -108,18 +126,48 @@ img {
 
 .site-nav a:hover,
 .site-nav a:focus-visible {
-  border-bottom-color: var(--brown);
   color: var(--brown);
+  border-bottom-color: var(--brown);
 }
 
-/* Future pages: plain text, visibly quieter */
 .nav-upcoming {
   color: var(--brown-soft);
   cursor: default;
 }
 
+/* Language button */
+.lang-toggle {
+  background: transparent;
+  color: var(--burgundy);
+  border: 1px solid var(--burgundy);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.lang-toggle:hover,
+.lang-toggle:focus-visible {
+  background: var(--burgundy);
+  color: var(--cream);
+}
+
 /* =========================================
-   5. HERO SECTION (title + collage)
+   6. HEADINGS (shared by all pages)
+   ========================================= */
+h1 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--burgundy);
+  font-size: clamp(2.75rem, 9vw, 4.75rem);
+  line-height: 1.05;
+  margin: 0 0 1rem;
+}
+
+/* =========================================
+   7. HOMEPAGE HERO
    Mobile first: one column, text on top.
    ========================================= */
 .hero {
@@ -131,16 +179,7 @@ img {
 }
 
 .hero-text {
-  max-width: 34rem;     /* keeps lines short enough to read comfortably */
-}
-
-h1 {
-  font-family: var(--font-heading);
-  font-weight: 500;
-  color: var(--burgundy);
-  font-size: clamp(2.75rem, 9vw, 4.75rem);
-  line-height: 1.05;
-  margin: 0 0 1rem;
+  max-width: 34rem;
 }
 
 .tagline {
@@ -159,7 +198,7 @@ h1 {
 }
 
 .hero-image {
-  margin: 0;            /* removes the browser's default figure margin */
+  margin: 0;
   min-width: 0;
 }
 
@@ -169,8 +208,55 @@ h1 {
 }
 
 /* =========================================
-   6. DESKTOP LAYOUT (screens 800px and wider)
-   Text on the left, collage on the right.
+   8. INNER PAGES (About, and later others)
+   ========================================= */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  margin: 0 0 0.75rem;
+}
+
+.page-intro h1 {
+  font-size: clamp(2.25rem, 7vw, 3.25rem);
+}
+
+.page-body {
+  max-width: 40rem;
+}
+
+.page-body p {
+  margin: 0 0 1.4rem;
+}
+
+.page-body .lead {
+  font-size: 1.2rem;
+  line-height: 1.65;
+}
+
+.page-body .closing {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(1.35rem, 4vw, 1.65rem);
+  line-height: 1.35;
+  color: var(--burgundy);
+  border-left: 2px solid var(--burgundy);
+  padding-left: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+/* =========================================
+   9. DESKTOP LAYOUT (800px and wider)
    ========================================= */
 @media (min-width: 800px) {
   .hero {
@@ -180,10 +266,24 @@ h1 {
     padding-top: 5rem;
     padding-bottom: 6rem;
   }
+
+  .page {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 4rem;
+    padding-top: 5rem;
+    padding-bottom: 6rem;
+  }
+
+  /* Keeps the About title in view while reading */
+  .page-intro {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+  }
 }
 
 /* =========================================
-   7. FOOTER
+   10. FOOTER
    ========================================= */
 .site-footer {
   border-top: 1px solid var(--line);
