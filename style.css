@@ -599,29 +599,8 @@ html {
   transition: transform 0.2s;
 }
 
-.explore-card:hover .explore-arrow,
-.did-you-know:hover .explore-arrow {
+.explore-card:hover .explore-arrow {
   transform: translateX(4px);
-}
-
-.did-you-know {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1rem;
-  margin-top: 1.5rem;
-  padding: 1.25rem 3rem 1.25rem 1.5rem;
-  border: 1px solid var(--line);
-  color: var(--brown);
-  text-decoration: none;
-}
-
-.did-you-know-label {
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-size: 1.3rem;
-  color: var(--burgundy);
 }
 
 @media (min-width: 800px) {
@@ -1011,4 +990,206 @@ html {
   .page-body .quiz-streak {
     animation: none;
   }
+}
+
+/* =========================================
+   16. HOMEPAGE: SOFT, BLENDED HERO IMAGE
+   The collage is enlarged a little so the
+   photo's straight edges sit outside the
+   frame, then every edge fades into the
+   cream page like a background.
+   ========================================= */
+.hero {
+  position: relative;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-image {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  background-color: var(--cream);
+  isolation: isolate;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 32%, #000 80%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 14%, #000 72%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 32%, #000 80%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 14%, #000 72%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.hero-image img {
+  position: absolute;
+  top: -9%;
+  right: -14%;
+  width: auto;
+  max-width: none;
+  height: 118%;
+  mix-blend-mode: multiply;
+  animation: hero-fade 1.4s ease both;
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; transform: scale(1.03); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 800px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 560px;
+    align-items: center;
+  }
+
+  .hero-text {
+    max-width: 30rem;
+  }
+
+  .hero-image {
+    position: absolute;
+    top: 0;
+    right: -3%;
+    width: 68%;
+    height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image img {
+    animation: none;
+  }
+}
+
+/* =========================================
+   17. HOMEPAGE: QUIZ INVITATION
+   ========================================= */
+.quiz-cta {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding: 2rem 1.75rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #722F37 0%, #5A232B 100%);
+  color: var(--cream);
+}
+
+/* soft decorative circles, like layers of skin */
+.quiz-cta::before,
+.quiz-cta::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 242, 235, 0.14);
+  pointer-events: none;
+}
+
+.quiz-cta::before {
+  width: 320px;
+  height: 320px;
+  right: -90px;
+  top: -120px;
+  box-shadow: 0 0 0 40px rgba(247, 242, 235, 0.04), 0 0 0 80px rgba(247, 242, 235, 0.03);
+}
+
+.quiz-cta::after {
+  width: 160px;
+  height: 160px;
+  left: -60px;
+  bottom: -70px;
+}
+
+.quiz-cta > div {
+  position: relative;
+  z-index: 1;
+}
+
+.quiz-cta p {
+  margin: 0;
+}
+
+.quiz-cta-label {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: #F1C9B8;
+}
+
+.quiz-cta-text {
+  font-size: 1.05rem;
+  margin-top: 0.35rem !important;
+}
+
+.quiz-cta-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.quiz-cta-meta {
+  margin-top: 0.4rem !important;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(247, 242, 235, 0.75);
+}
+
+.quiz-cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--burgundy);
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: cta-glow 2.6s ease-in-out infinite;
+}
+
+.quiz-cta-button:hover,
+.quiz-cta-button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes cta-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(247, 242, 235, 0.35); }
+  50% { box-shadow: 0 0 0 10px rgba(247, 242, 235, 0); }
+}
+
+@media (min-width: 800px) {
+  .quiz-cta {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 2.5rem;
+    padding: 2.5rem 3rem;
+  }
+
+  .quiz-cta-fact {
+    padding-right: 2rem;
+    border-right: 1px solid rgba(247, 242, 235, 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-cta-button {
+    animation: none;
+  }
+}
+
+/* Keep the soft glow and the faded collage from causing sideways scrolling */
+main {
+  overflow-x: clip;
 }
