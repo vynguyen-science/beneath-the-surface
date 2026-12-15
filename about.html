@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Beneath the Surface</title>
+  <meta name="description" content="The story behind Beneath the Surface, a bilingual project about skin health, identity, and self-confidence.">
+
+  <!-- Remembers the visitor's language choice before the page appears -->
+  <script>
+    try {
+      var savedLanguage = localStorage.getItem("language");
+      if (savedLanguage) { document.documentElement.lang = savedLanguage; }
+    } catch (e) {}
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="site-name">Beneath the Surface</a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html"><span lang="en">Home</span><span lang="vi">Trang chủ</span></a></li>
+          <li><span class="nav-upcoming"><span lang="en">Science</span><span lang="vi">Khoa học</span></span></li>
+          <li><span class="nav-upcoming"><span lang="en">Stories</span><span lang="vi">Câu chuyện</span></span></li>
+          <li><span class="nav-upcoming"><span lang="en">Gallery</span><span lang="vi">Thư viện ảnh</span></span></li>
+          <li><span class="nav-upcoming"><span lang="en">Resources</span><span lang="vi">Tài liệu</span></span></li>
+          <li><a href="about.html" aria-current="page"><span lang="en">About</span><span lang="vi">Giới thiệu</span></a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="lang-toggle" id="lang-toggle">Tiếng Việt</button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+    <section class="page container">
+
+      <!-- Left side on desktop / top on mobile -->
+      <div class="page-intro">
+        <p class="eyebrow">
+          <span lang="en">About</span>
+          <span lang="vi">Giới thiệu</span>
+        </p>
+        <h1>
+          <span lang="en">The story behind this project</span>
+          <span lang="vi">Câu chuyện phía sau dự án</span>
+        </h1>
+      </div>
+
+      <!-- Right side on desktop / below on mobile -->
+      <div class="page-body">
+
+        <!-- ENGLISH VERSION -->
+        <div lang="en">
+          <p class="lead">I'm a high school senior, born and raised in Vietnam. For a long time, I felt deeply self-conscious about my skin. That experience is the reason Beneath the Surface exists.</p>
+
+          <p>I created this website to help people understand their skin better: what it is, how it works, and why it deserves care and patience. I've noticed that many people put almost any product on their skin without knowing what it does. I hope this site encourages them to learn first, and to feel more confident in the skin they live in.</p>
+
+          <p>Outside of this project, I volunteer as a Vietnamese teacher at a temple school. Teaching has shown me how much language matters when sharing knowledge. That's why Beneath the Surface is available in both English and Vietnamese, so my family, friends, students, and anyone more comfortable in Vietnamese can use it too.</p>
+
+          <p class="closing">My goal is simple: to help people feel more confident, and to care for their skin with understanding.</p>
+        </div>
+
+        <!-- VIETNAMESE VERSION -->
+        <div lang="vi">
+          <p class="lead">Mình là học sinh lớp 12, sinh ra và lớn lên ở Việt Nam. Đã có một thời gian dài mình rất tự ti về làn da của mình. Chính trải nghiệm đó là lý do Beneath the Surface ra đời.</p>
+
+          <p>Mình tạo website này để giúp mọi người hiểu rõ hơn về làn da: da là gì, da hoạt động như thế nào, và vì sao da cần được chăm sóc một cách kiên nhẫn. Mình nhận thấy nhiều người thoa gần như bất kỳ sản phẩm nào lên da mà không biết sản phẩm đó có tác dụng gì. Mình hy vọng website này sẽ khuyến khích mọi người tìm hiểu trước, và tự tin hơn với làn da của chính mình.</p>
+
+          <p>Ngoài dự án này, mình còn là tình nguyện viên dạy tiếng Việt tại trường của chùa. Việc dạy học giúp mình hiểu rằng ngôn ngữ rất quan trọng khi chia sẻ kiến thức. Vì vậy, Beneath the Surface có cả tiếng Anh và tiếng Việt, để gia đình, bạn bè, học trò của mình và bất kỳ ai quen dùng tiếng Việt hơn cũng có thể sử dụng.</p>
+
+          <p class="closing">Mục tiêu của mình rất đơn giản: giúp mọi người tự tin hơn và chăm sóc làn da bằng sự hiểu biết.</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Beneath the Surface</p>
+    </div>
+  </footer>
+
+</body>
+</html>
