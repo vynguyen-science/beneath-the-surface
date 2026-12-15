@@ -15,6 +15,7 @@ const QUESTIONS = [
       options: ["Hai", "Ba", "Năm"],
       why: "Da có ba lớp chính: biểu bì, trung bì và hạ bì."
     },
+    source: "NIAMS (NIH)",
     answer: 1
   },
   {
@@ -29,6 +30,7 @@ const QUESTIONS = [
       options: ["Biểu bì", "Trung bì", "Hạ bì"],
       why: "Biểu bì là lớp ngoài cùng. Tế bào da mới được tạo ra ở đáy lớp này rồi dần đi lên."
     },
+    source: "NIAMS (NIH)",
     answer: 0
   },
   {
@@ -43,6 +45,7 @@ const QUESTIONS = [
       options: ["Biểu bì", "Trung bì", "Hạ bì"],
       why: "Trung bì chứa mạch máu, đầu dây thần kinh, tuyến dầu và tuyến mồ hôi."
     },
+    source: "NIAMS (NIH)",
     answer: 1
   },
   {
@@ -57,6 +60,7 @@ const QUESTIONS = [
       options: ["Biểu bì", "Trung bì", "Hạ bì"],
       why: "Hạ bì là lớp sâu nhất. Lớp này dự trữ năng lượng và nối da với phần bên dưới."
     },
+    source: "NIAMS (NIH)",
     answer: 2
   },
   {
@@ -79,6 +83,7 @@ const QUESTIONS = [
       ],
       why: "Melanin tạo màu da và giúp che chắn da khỏi ánh nắng, nhưng tự nó không thể chặn hết tác động của ánh nắng."
     },
+    source: "NIAMS (NIH)",
     answer: 0
   },
   {
@@ -101,6 +106,7 @@ const QUESTIONS = [
       ],
       why: "Thành phần thường được xếp từ nhiều đến ít. Nếu thành phần được quảng cáo nằm gần cuối danh sách, có thể sản phẩm chỉ chứa rất ít chất đó."
     },
+    source: "FDA",
     answer: 1
   },
   {
@@ -123,6 +129,7 @@ const QUESTIONS = [
       ],
       why: "Ở Mỹ không có tiêu chuẩn hay định nghĩa chung nào cho chữ “hypoallergenic”. Sản phẩm ghi chữ này vẫn có thể gây phản ứng."
     },
+    source: "FDA",
     answer: 2
   },
   {
@@ -145,6 +152,7 @@ const QUESTIONS = [
       ],
       why: "Kem chống nắng phổ rộng giúp bảo vệ khỏi cả tia UVA và UVB. Không phải kem nào cũng là phổ rộng, nên hãy tìm chữ này trên nhãn."
     },
+    source: "FDA",
     answer: 0
   },
   {
@@ -167,6 +175,7 @@ const QUESTIONS = [
       ],
       why: "SPF chủ yếu cho biết mức bảo vệ khỏi tia UVB. SPF không phải là số giờ, và cũng không phải là phần trăm."
     },
+    source: "FDA",
     answer: 2
   },
   {
@@ -189,6 +198,7 @@ const QUESTIONS = [
       ],
       why: "Thử trên vùng da nhỏ không dễ bị cọ xát hay rửa trôi, ngày 2 lần, trong 7 đến 10 ngày. Nếu da có phản ứng, hãy rửa sạch và ngừng dùng."
     },
+    source: "American Academy of Dermatology (AAD)",
     answer: 1
   }
 ];
@@ -196,39 +206,90 @@ const QUESTIONS = [
 const TEXT = {
   en: {
     progress: (n, total) => `Question ${n} of ${total}`,
-    correct: "That's right!",
-    incorrect: "Not quite.",
+    streak: (n) => `🔥 ${n} in a row!`,
     answerIs: "The answer is:",
+    noteTitle: "Skin science note",
+    sourceLabel: "Source:",
     learnMore: "Read more on the Science page",
     next: "Next question",
     seeScore: "See my score",
-    scoreTitle: (s, total) => `You got ${s} out of ${total}`,
-    scoreGreat: "Amazing! You really know what lies beneath the surface.",
-    scoreGood: "Nice work! A quick look at the Science page will fill in the rest.",
-    scoreStart: "Every expert starts somewhere. The Science page is a great place to begin.",
+    scoreTitle: (s, total) => `${s} out of ${total}`,
+    scoreLabel: "correct answers",
     reminder: "This quiz is for learning, not medical advice. For questions about your own skin, talk with a doctor or a board-certified dermatologist.",
-    again: "Try again",
-    toScience: "Go to the Science page"
+    again: "Play again",
+    toScience: "Go to the Science page",
+    cheers: [
+      "Skin-credible! ✨",
+      "Your epidermis is proud of you! 🌸",
+      "Dermatologist-level answer! 🩺",
+      "Glowing work! ✨",
+      "Layer by layer, you're nailing it! 🎉",
+      "SPF: Super Perfect Facts! ☀️"
+    ],
+    encourage: [
+      "Oops! Even skin needs time to renew. 🌱",
+      "Not this time, but every mistake grows a new brain cell! 💪",
+      "So close! Your brain just added a new layer. 🧠",
+      "No worries: nobody's skin is perfect, and nobody's quiz is either! 😄"
+    ],
+    results: [
+      { min: 10, medal: "🏆", title: "Skin Science Superstar!", text: "A perfect score! You really know what lies beneath the surface." },
+      { min: 8, medal: "🌟", title: "Glowing Expert!", text: "Amazing work! Just a tiny bit more and you'll be perfect." },
+      { min: 5, medal: "🌸", title: "Rising Skin Scholar!", text: "Nice job! A quick look at the Science page will fill in the rest." },
+      { min: 0, medal: "🌱", title: "Fresh New Layer!", text: "Every expert starts somewhere. Your skin renews itself, and so can your score. Try again!" }
+    ]
   },
   vi: {
     progress: (n, total) => `Câu ${n} / ${total}`,
-    correct: "Chính xác!",
-    incorrect: "Chưa đúng rồi.",
+    streak: (n) => `🔥 Đúng ${n} câu liên tiếp!`,
     answerIs: "Đáp án đúng là:",
+    noteTitle: "Góc kiến thức da liễu",
+    sourceLabel: "Nguồn:",
     learnMore: "Đọc thêm ở trang Khoa học",
     next: "Câu tiếp theo",
     seeScore: "Xem điểm của mình",
-    scoreTitle: (s, total) => `Bạn trả lời đúng ${s} / ${total} câu`,
-    scoreGreat: "Tuyệt vời! Bạn thật sự hiểu những gì nằm bên dưới bề mặt.",
-    scoreGood: "Làm tốt lắm! Đọc nhanh trang Khoa học là bạn sẽ nắm hết phần còn lại.",
-    scoreStart: "Ai cũng phải bắt đầu từ đâu đó. Trang Khoa học là nơi tuyệt vời để bắt đầu.",
+    scoreTitle: (s, total) => `${s} / ${total}`,
+    scoreLabel: "câu trả lời đúng",
     reminder: "Quiz này để học hỏi, không phải lời khuyên y tế. Nếu có thắc mắc về làn da của chính mình, hãy hỏi bác sĩ hoặc bác sĩ da liễu.",
-    again: "Làm lại",
-    toScience: "Đến trang Khoa học"
+    again: "Chơi lại",
+    toScience: "Đến trang Khoa học",
+    cheers: [
+      "Đỉnh của chóp! ✨",
+      "Lớp biểu bì của bạn đang tự hào lắm đó! 🌸",
+      "Trả lời chuẩn như bác sĩ da liễu! 🩺",
+      "Xuất sắc, sáng như da sau skincare! ✨",
+      "Từng lớp từng lớp, bạn chinh phục hết rồi! 🎉",
+      "Quá đỉnh, mười điểm không có nhưng! 🌟"
+    ],
+    encourage: [
+      "Ối, sai mất rồi! Da còn cần thời gian tái tạo mà. 🌱",
+      "Chưa đúng, nhưng mỗi lần sai là một tế bào kiến thức mới mọc lên! 💪",
+      "Suýt nữa thôi! Não bạn vừa có thêm một lớp mới đó. 🧠",
+      "Không sao đâu, da ai cũng có lúc nổi mụn, quiz ai cũng có câu sai! 😄"
+    ],
+    results: [
+      { min: 10, medal: "🏆", title: "Siêu sao khoa học làn da!", text: "Điểm tuyệt đối! Bạn thật sự hiểu những gì nằm bên dưới bề mặt." },
+      { min: 8, medal: "🌟", title: "Chuyên gia tỏa sáng!", text: "Quá giỏi! Chỉ thiếu một chút nữa là hoàn hảo." },
+      { min: 5, medal: "🌸", title: "Học giả làn da đang lên!", text: "Làm tốt lắm! Đọc nhanh trang Khoa học là bạn sẽ nắm hết phần còn lại." },
+      { min: 0, medal: "🌱", title: "Một lớp da mới!", text: "Ai cũng phải bắt đầu từ đâu đó. Da còn tự tái tạo được, điểm của bạn cũng vậy. Thử lại nhé!" }
+    ]
   }
 };
 
-const state = { index: 0, score: 0, chosen: null, finished: false };
+const LETTERS = ["A", "B", "C", "D"];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const state = {
+  index: 0,
+  score: 0,
+  streak: 0,
+  chosen: null,
+  messageIndex: 0,
+  finished: false,
+  justAnswered: false,
+  justMoved: true
+};
+
 const box = document.getElementById("quiz");
 
 function lang() {
@@ -242,80 +303,182 @@ function el(tag, className, text) {
   return node;
 }
 
+// A small burst of confetti from a point on the page
+function confetti(originEl, amount) {
+  if (reduceMotion || !originEl) return;
+  const rect = originEl.getBoundingClientRect();
+  const colors = ["#722F37", "#C97B84", "#E8C4A8", "#D4A24C", "#8FAF88"];
+  for (let i = 0; i < amount; i++) {
+    const piece = el("span", "confetti-piece");
+    piece.style.left = `${rect.left + rect.width / 2}px`;
+    piece.style.top = `${rect.top + 20}px`;
+    piece.style.background = colors[i % colors.length];
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 70 + Math.random() * 110;
+    piece.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+    piece.style.setProperty("--dy", `${Math.sin(angle) * distance - 60}px`);
+    piece.style.setProperty("--spin", `${Math.random() * 720 - 360}deg`);
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 1100);
+  }
+}
+
+function countUp(node, target) {
+  if (reduceMotion) { node.textContent = target; return; }
+  let n = 0;
+  node.textContent = "0";
+  const step = () => {
+    n += 1;
+    node.textContent = n;
+    if (n < target) setTimeout(step, 90);
+  };
+  if (target > 0) setTimeout(step, 250);
+}
+
+function renderResult(t) {
+  const total = QUESTIONS.length;
+  const result = t.results.find((r) => state.score >= r.min);
+  const card = el("div", "quiz-card quiz-result");
+  if (state.justMoved) card.classList.add("enter");
+
+  card.appendChild(el("div", "quiz-medal", result.medal));
+  card.appendChild(el("p", "quiz-result-title", result.title));
+
+  const ring = el("div", "quiz-ring");
+  ring.style.setProperty("--pct", `${(state.score / total) * 100}`);
+  const inner = el("div", "quiz-ring-inner");
+  const num = el("span", "quiz-ring-number");
+  inner.appendChild(num);
+  inner.appendChild(el("span", "quiz-ring-total", `/ ${total}`));
+  ring.appendChild(inner);
+  card.appendChild(ring);
+  card.appendChild(el("p", "quiz-ring-label", t.scoreLabel));
+
+  const stars = el("div", "quiz-stars");
+  stars.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < total; i++) {
+    const s = el("span", i < state.score ? "star on" : "star", "★");
+    s.style.animationDelay = `${0.3 + i * 0.08}s`;
+    stars.appendChild(s);
+  }
+  card.appendChild(stars);
+
+  card.appendChild(el("p", "quiz-score-text", result.text));
+  card.appendChild(el("p", "quiz-reminder", t.reminder));
+
+  const actions = el("div", "quiz-actions");
+  const again = el("button", "quiz-button", t.again);
+  again.type = "button";
+  again.addEventListener("click", () => {
+    Object.assign(state, { index: 0, score: 0, streak: 0, chosen: null, finished: false, justAnswered: false, justMoved: true });
+    render();
+    box.focus();
+  });
+  const link = el("a", "quiz-link", t.toScience);
+  link.href = "science.html";
+  actions.append(again, link);
+  card.appendChild(actions);
+  box.appendChild(card);
+
+  if (state.justMoved) {
+    countUp(num, state.score);
+    if (state.score >= 8) setTimeout(() => confetti(card.querySelector(".quiz-medal"), 40), 300);
+  } else {
+    num.textContent = state.score;
+  }
+}
+
 function render() {
   const L = lang();
   const t = TEXT[L];
   box.innerHTML = "";
 
   if (state.finished) {
-    const total = QUESTIONS.length;
-    box.appendChild(el("p", "quiz-progress", t.progress(total, total)));
-    box.appendChild(el("h2", "quiz-question", t.scoreTitle(state.score, total)));
-    const msg = state.score >= total - 1 ? t.scoreGreat : state.score >= total / 2 ? t.scoreGood : t.scoreStart;
-    box.appendChild(el("p", "quiz-score-text", msg));
-    box.appendChild(el("p", "quiz-reminder", t.reminder));
-
-    const actions = el("div", "quiz-actions");
-    const again = el("button", "quiz-button", t.again);
-    again.type = "button";
-    again.addEventListener("click", () => {
-      state.index = 0; state.score = 0; state.chosen = null; state.finished = false;
-      render();
-      box.focus();
-    });
-    const link = el("a", "quiz-link", t.toScience);
-    link.href = "science.html";
-    actions.append(again, link);
-    box.appendChild(actions);
+    renderResult(t);
+    state.justMoved = false;
     return;
   }
 
   const item = QUESTIONS[state.index];
   const content = item[L];
 
-  box.appendChild(el("p", "quiz-progress", t.progress(state.index + 1, QUESTIONS.length)));
+  // Progress
+  const top = el("div", "quiz-top");
+  top.appendChild(el("p", "quiz-progress", t.progress(state.index + 1, QUESTIONS.length)));
+  if (state.streak >= 2) top.appendChild(el("p", "quiz-streak", t.streak(state.streak)));
+  box.appendChild(top);
+
   const bar = el("div", "quiz-bar");
   const fill = el("div", "quiz-bar-fill");
-  fill.style.width = `${(state.index / QUESTIONS.length) * 100}%`;
+  const done = state.index + (state.chosen !== null ? 1 : 0);
+  fill.style.width = `${(done / QUESTIONS.length) * 100}%`;
   bar.appendChild(fill);
   box.appendChild(bar);
 
-  box.appendChild(el("h2", "quiz-question", content.q));
+  // Question card
+  const card = el("div", "quiz-card");
+  if (state.justMoved) card.classList.add("enter");
+  card.appendChild(el("h2", "quiz-question", content.q));
 
   const list = el("div", "quiz-options");
   content.options.forEach((label, i) => {
-    const btn = el("button", "quiz-option", label);
+    const btn = el("button", "quiz-option");
     btn.type = "button";
+    btn.appendChild(el("span", "quiz-letter", LETTERS[i]));
+    btn.appendChild(el("span", "quiz-option-text", label));
+
     if (state.chosen !== null) {
       btn.disabled = true;
-      if (i === item.answer) btn.classList.add("is-correct");
-      else if (i === state.chosen) btn.classList.add("is-wrong");
+      if (i === item.answer) {
+        btn.classList.add("is-correct");
+        btn.querySelector(".quiz-letter").textContent = "✓";
+        if (state.justAnswered && state.chosen === i) btn.classList.add("pop");
+      } else if (i === state.chosen) {
+        btn.classList.add("is-wrong");
+        btn.querySelector(".quiz-letter").textContent = "✗";
+        if (state.justAnswered) btn.classList.add("shake");
+      }
     }
+
     btn.addEventListener("click", () => {
       if (state.chosen !== null) return;
       state.chosen = i;
-      if (i === item.answer) state.score += 1;
+      const right = i === item.answer;
+      if (right) { state.score += 1; state.streak += 1; }
+      else { state.streak = 0; }
+      const pool = right ? TEXT.en.cheers : TEXT.en.encourage;
+      state.messageIndex = Math.floor(Math.random() * pool.length);
+      state.justAnswered = true;
       render();
       const fb = box.querySelector(".quiz-feedback");
-      if (fb) fb.focus();
+      if (fb) fb.focus({ preventScroll: true });
+      if (right) confetti(box.querySelector(".quiz-option.is-correct"), 22);
     });
     list.appendChild(btn);
   });
-  box.appendChild(list);
+  card.appendChild(list);
 
+  // Feedback
   if (state.chosen !== null) {
     const right = state.chosen === item.answer;
     const fb = el("div", "quiz-feedback " + (right ? "is-correct" : "is-wrong"));
+    if (state.justAnswered) fb.classList.add("enter");
     fb.tabIndex = -1;
-    fb.appendChild(el("p", "quiz-verdict", right ? t.correct : t.incorrect));
+
+    const pool = right ? t.cheers : t.encourage;
+    fb.appendChild(el("p", "quiz-verdict", pool[state.messageIndex % pool.length]));
     if (!right) {
       fb.appendChild(el("p", "quiz-answer", `${t.answerIs} ${content.options[item.answer]}`));
     }
-    fb.appendChild(el("p", null, content.why));
-    const more = el("a", "quiz-more", t.learnMore + " →");
+
+    const note = el("div", "quiz-note");
+    note.appendChild(el("p", "quiz-note-title", `🩺 ${t.noteTitle}`));
+    note.appendChild(el("p", "quiz-note-text", content.why));
+    note.appendChild(el("p", "quiz-note-source", `${t.sourceLabel} ${item.source}`));
+    const more = el("a", "quiz-more", `${t.learnMore} →`);
     more.href = item.link;
-    fb.appendChild(more);
-    box.appendChild(fb);
+    note.appendChild(more);
+    fb.appendChild(note);
 
     const last = state.index === QUESTIONS.length - 1;
     const next = el("button", "quiz-button", last ? t.seeScore : t.next);
@@ -323,11 +486,19 @@ function render() {
     next.addEventListener("click", () => {
       if (last) state.finished = true;
       else { state.index += 1; state.chosen = null; }
+      state.justAnswered = false;
+      state.justMoved = true;
       render();
-      box.focus();
+      box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      box.focus({ preventScroll: true });
     });
-    box.appendChild(next);
+    fb.appendChild(next);
+    card.appendChild(fb);
   }
+
+  box.appendChild(card);
+  state.justAnswered = false;
+  state.justMoved = false;
 }
 
 // Redraw when the visitor switches language
