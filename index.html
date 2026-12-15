@@ -1,29 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beneath the Surface</title>
+  <meta name="description" content="Exploring skin health, identity, and self-confidence through science, art, and storytelling.">
 
-    <title>Beneath the Surface</title>
+  <!-- Google Fonts: Cormorant Garamond (headings) and DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css?v=2">
+  <!-- Your stylesheet -->
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <main class="hero">
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="site-name">Beneath the Surface</a>
 
-        <div class="hero-text">
-            <h1>Beneath the<br>Surface</h1>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <!-- Home is the only page that exists, so it is the only link -->
+          <li><a href="index.html" aria-current="page">Home</a></li>
 
-            <p>Every layer tells a story.</p>
-        </div>
+          <!-- Future pages: plain text until those files exist -->
+          <li><span class="nav-upcoming">Science</span></li>
+          <li><span class="nav-upcoming">Stories</span></li>
+          <li><span class="nav-upcoming">Gallery</span></li>
+          <li><span class="nav-upcoming">Resources</span></li>
+          <li><span class="nav-upcoming">About</span></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-        <div class="hero-image">
-            <img src="hero.png.png" alt="Portrait with flowers and torn paper">
-        </div>
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+    <section class="hero container">
 
-    </main>
+      <!-- Left side on desktop / top on mobile -->
+      <div class="hero-text">
+        <h1>Beneath the Surface</h1>
+        <p class="tagline">Every layer tells a story.</p>
+        <p class="intro">
+          Exploring skin health, identity, and self-confidence through science, art, and storytelling.
+        </p>
+      </div>
+
+      <!-- Right side on desktop / below on mobile -->
+      <figure class="hero-image">
+        <img src="hero.png.png" alt="Artistic collage for Beneath the Surface">
+      </figure>
+
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Beneath the Surface</p>
+    </div>
+  </footer>
 
 </body>
 </html>
