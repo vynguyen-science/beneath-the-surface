@@ -516,3 +516,8 @@ h2 {
 .build-list li p {
   margin: 0;
 }
+
+/* Space between paragraphs inside one list item */
+.function-list li p[lang] + p[lang] {
+  margin-top: 0.6rem;
+}
