@@ -109,32 +109,24 @@ html[lang="vi"] [lang="en"] {
   gap: 0.5rem 1.5rem;
 }
 
-.site-nav a,
-.site-nav span {
+.site-nav a {
   font-size: 0.9rem;
   letter-spacing: 0.04em;
-}
-
-.site-nav a {
   color: var(--burgundy);
   text-decoration: none;
   font-weight: 500;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
 }
 
 .site-nav a[aria-current="page"] {
-  border-bottom: 1px solid var(--burgundy);
-  padding-bottom: 2px;
+  border-bottom-color: var(--burgundy);
 }
 
 .site-nav a:hover,
 .site-nav a:focus-visible {
   color: var(--brown);
   border-bottom-color: var(--brown);
-}
-
-.nav-upcoming {
-  color: var(--brown-soft);
-  cursor: default;
 }
 
 .lang-toggle {
@@ -158,13 +150,23 @@ html[lang="vi"] [lang="en"] {
 /* =========================================
    6. HEADINGS
    ========================================= */
-h1 {
+h1,
+h2 {
   font-family: var(--font-heading);
   font-weight: 500;
   color: var(--burgundy);
+}
+
+h1 {
   font-size: clamp(2.75rem, 9vw, 4.75rem);
   line-height: 1.05;
   margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
 }
 
 /* =========================================
@@ -212,7 +214,8 @@ h1 {
 }
 
 /* =========================================
-   8. INNER PAGES (About, and later others)
+   8. INNER PAGES (Science, Stories, Gallery,
+      Resources, About)
    ========================================= */
 .page {
   display: grid;
@@ -233,6 +236,15 @@ h1 {
 
 .page-intro h1 {
   font-size: clamp(2.25rem, 7vw, 3.25rem);
+}
+
+.page-subtitle {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  color: var(--burgundy);
+  margin: 0;
 }
 
 .page-body {
@@ -257,6 +269,82 @@ h1 {
   border-left: 2px solid var(--burgundy);
   padding-left: 1.25rem;
   margin-top: 2.5rem;
+}
+
+/* Small "Coming soon" label */
+.page-body .status {
+  display: inline-block;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brown-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem 0.8rem;
+}
+
+/* Numbered topic list (Science page) */
+.topic-list {
+  list-style: none;
+  counter-reset: topic;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+
+.topic-list li {
+  counter-increment: topic;
+  position: relative;
+  padding: 1.5rem 0 1.5rem 3.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.topic-list li::before {
+  content: counter(topic, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1.55rem;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--burgundy);
+}
+
+/* Section headings and link list (Resources page) */
+.section-title {
+  margin-top: 2.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.resource-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.resource-list li {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.resource-list a {
+  font-weight: 500;
+  color: var(--burgundy);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.resource-list a:hover,
+.resource-list a:focus-visible {
+  color: var(--brown);
+}
+
+.resource-list p {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
 }
 
 /* =========================================
