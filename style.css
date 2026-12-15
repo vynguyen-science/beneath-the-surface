@@ -205,6 +205,7 @@ h1 {
 .hero-image img {
   width: 100%;
   height: auto;
+  mix-blend-mode: multiply;
 }
 
 /* =========================================
