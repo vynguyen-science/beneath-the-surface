@@ -521,3 +521,116 @@ h2 {
 .function-list li p[lang] + p[lang] {
   margin-top: 0.6rem;
 }
+
+/* =========================================
+   14. HOMEPAGE: START EXPLORING
+   ========================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+.topic-list > li {
+  scroll-margin-top: 1.5rem;
+}
+
+.explore {
+  padding-top: 1rem;
+  padding-bottom: 5rem;
+}
+
+.explore-intro {
+  max-width: 40rem;
+  margin-bottom: 2rem;
+}
+
+.explore-intro p:last-child {
+  margin: 0;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.explore-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.5rem 3rem 1.5rem 1.5rem;
+  background: rgba(114, 47, 55, 0.05);
+  border-top: 2px solid var(--burgundy);
+  color: var(--brown);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.explore-card:hover,
+.explore-card:focus-visible {
+  background: rgba(114, 47, 55, 0.11);
+}
+
+.explore-number {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--burgundy);
+}
+
+.explore-title {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--burgundy);
+}
+
+.explore-text {
+  font-size: 0.95rem;
+}
+
+.explore-arrow {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.4rem;
+  font-size: 1.2rem;
+  color: var(--burgundy);
+  transition: transform 0.2s;
+}
+
+.explore-card:hover .explore-arrow,
+.did-you-know:hover .explore-arrow {
+  transform: translateX(4px);
+}
+
+.did-you-know {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem 3rem 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  color: var(--brown);
+  text-decoration: none;
+}
+
+.did-you-know-label {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--burgundy);
+}
+
+@media (min-width: 800px) {
+  .hero {
+    padding-bottom: 4rem;
+  }
+
+  .explore-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
