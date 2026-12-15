@@ -1,89 +1,197 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,400&display=swap');
+/* =========================================
+   1. COLOR & FONT SETTINGS (variables)
+   Change a value here and it updates everywhere.
+   ========================================= */
+:root {
+  --cream: #F7F2EB;
+  --burgundy: #722F37;
+  --brown: #392C29;
+  --brown-soft: rgba(57, 44, 41, 0.55);   /* lighter brown for upcoming nav items */
+  --line: rgba(114, 47, 55, 0.18);         /* thin burgundy divider lines */
 
-* {
-    box-sizing: border-box;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", Arial, sans-serif;
+
+  --max-width: 1100px;
+}
+
+/* =========================================
+   2. BASIC RESET
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    margin: 0;
-    background: #F7F2EB;
-    color: #392C29;
-    font-family: "Cormorant Garamond", Georgia, serif;
+  background-color: var(--cream);
+  color: var(--brown);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  overflow-x: hidden;   /* safety net against sideways scrolling */
 }
 
+img {
+  display: block;
+  max-width: 100%;      /* never wider than its container */
+  height: auto;         /* keeps original proportions, no stretching */
+}
+
+/* =========================================
+   3. CONTAINER (limits width to ~1100px)
+   ========================================= */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* =========================================
+   4. HEADER & NAVIGATION
+   ========================================= */
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.site-name {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  text-decoration: none;
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;      /* items wrap onto a new line on small screens */
+  gap: 0.5rem 1.5rem;
+}
+
+.site-nav a,
+.site-nav span {
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.site-nav a {
+  color: var(--burgundy);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.site-nav a[aria-current="page"] {
+  border-bottom: 1px solid var(--burgundy);
+  padding-bottom: 2px;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  border-bottom-color: var(--brown);
+  color: var(--brown);
+}
+
+/* Future pages: plain text, visibly quieter */
+.nav-upcoming {
+  color: var(--brown-soft);
+  cursor: default;
+}
+
+/* =========================================
+   5. HERO SECTION (title + collage)
+   Mobile first: one column, text on top.
+   ========================================= */
 .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
 }
 
 .hero-text {
-    min-width: 0;
-    padding: 60px 24px 60px 48px;
+  max-width: 34rem;     /* keeps lines short enough to read comfortably */
 }
 
-.hero-text h1 {
-    margin: 0;
-    color: #722F37;
-    font-size: clamp(44px, 6.5vw, 100px);
-    line-height: 0.95;
+h1 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--burgundy);
+  font-size: clamp(2.75rem, 9vw, 4.75rem);
+  line-height: 1.05;
+  margin: 0 0 1rem;
 }
 
-.hero-text p {
-    margin: 24px 0 0;
-    font-size: clamp(24px, 2.5vw, 36px);
-    font-style: italic;
+.tagline {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  color: var(--burgundy);
+  line-height: 1.3;
+  margin: 0 0 1.5rem;
+}
+
+.intro {
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
 }
 
 .hero-image {
-    min-width: 0;
+  margin: 0;            /* removes the browser's default figure margin */
+  min-width: 0;
 }
 
 .hero-image img {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    mix-blend-mode: multiply;
+  width: 100%;
+  height: auto;
 }
 
-@media (max-width: 700px) {
-    .hero {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .hero-text {
-        padding: 40px 20px 28px;
-        text-align: center;
-    }
-@media (min-width: 701px) {
-    .hero {
-        max-width: 1100px;
-        margin: 48px auto;
-        padding: 0 24px;
-    }
-
-    .hero-text {
-        padding: 40px 20px;
-    }
-
-    .hero-text h1 {
-        font-size: clamp(48px, 5vw, 72px);
-    }
-
-    .hero-text p {
-        font-size: 28px;
-    }
-
-    .hero-image img {
-        max-width: 480px;
-        margin-left: auto;
-    }
+/* =========================================
+   6. DESKTOP LAYOUT (screens 800px and wider)
+   Text on the left, collage on the right.
+   ========================================= */
+@media (min-width: 800px) {
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 4rem;
+    padding-top: 5rem;
+    padding-bottom: 6rem;
+  }
 }
-    .hero-text h1 {
-        font-size: clamp(44px, 12vw, 76px);
-    }
+
+/* =========================================
+   7. FOOTER
+   ========================================= */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 0;
+  font-size: 0.875rem;
+  color: var(--brown-soft);
+}
+
+.site-footer p {
+  margin: 0;
 }
