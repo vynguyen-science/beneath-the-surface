@@ -464,3 +464,30 @@ h2 {
     padding-left: 1rem;
   }
 }
+
+/* =========================================
+   12. STORIES PAGE
+   ========================================= */
+.story {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.page-body .story-meta {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brown-soft);
+  margin: 0 0 1.75rem;
+}
+
+/* A larger first letter, like a printed magazine */
+.story-text p:first-of-type::first-letter {
+  font-family: var(--font-heading);
+  font-size: 3.4rem;
+  line-height: 0.8;
+  float: left;
+  margin: 0.35rem 0.5rem 0 0;
+  color: var(--burgundy);
+}
