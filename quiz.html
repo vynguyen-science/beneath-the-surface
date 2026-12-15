@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skin Quiz | Beneath the Surface</title>
+  <meta name="description" content="A 10-question quiz about skin layers, product labels, and sunscreen, based on trusted sources.">
+
+  <!-- Remembers the visitor's language choice before the page appears -->
+  <script>
+    try {
+      var savedLanguage = localStorage.getItem("language");
+      if (savedLanguage) { document.documentElement.lang = savedLanguage; }
+    } catch (e) {}
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== HEADER & NAVIGATION ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="site-name">Beneath the Surface</a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html"><span lang="en">Home</span><span lang="vi">Trang chủ</span></a></li>
+          <li><a href="science.html"><span lang="en">Science</span><span lang="vi">Khoa học</span></a></li>
+          <li><a href="quiz.html" aria-current="page"><span lang="en">Quiz</span><span lang="vi">Đố vui</span></a></li>
+          <li><a href="stories.html"><span lang="en">Stories</span><span lang="vi">Câu chuyện</span></a></li>
+          <li><a href="gallery.html"><span lang="en">Gallery</span><span lang="vi">Thư viện ảnh</span></a></li>
+          <li><a href="resources.html"><span lang="en">Resources</span><span lang="vi">Tài liệu</span></a></li>
+          <li><a href="about.html"><span lang="en">About</span><span lang="vi">Giới thiệu</span></a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="lang-toggle" id="lang-toggle">Tiếng Việt</button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+    <section class="page container">
+
+      <div class="page-intro">
+        <p class="eyebrow">
+          <span lang="en">Quiz</span>
+          <span lang="vi">Đố vui</span>
+        </p>
+        <h1>
+          <span lang="en">How well do you know your skin?</span>
+          <span lang="vi">Bạn hiểu làn da của mình đến đâu?</span>
+        </h1>
+        <p class="page-subtitle">
+          <span lang="en">10 quick questions. Every answer comes from the Science page and its sources.</span>
+          <span lang="vi">10 câu hỏi nhanh. Mọi đáp án đều lấy từ trang Khoa học và các nguồn của trang.</span>
+        </p>
+      </div>
+
+      <div class="page-body">
+        <div id="quiz" class="quiz" tabindex="-1" aria-live="polite">
+          <noscript>
+            <p>Please turn on JavaScript to take the quiz. / Hãy bật JavaScript để làm quiz.</p>
+          </noscript>
+        </div>
+      </div>
+
+    </section>
+    <script src="quiz.js" defer></script>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Beneath the Surface · <span lang="en">Created by Vy Nguyen</span><span lang="vi">Thực hiện bởi Vy Nguyễn</span></p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -634,3 +634,148 @@ html {
     gap: 1.25rem;
   }
 }
+
+/* =========================================
+   15. QUIZ PAGE
+   ========================================= */
+.quiz:focus {
+  outline: none;
+}
+
+.page-body .quiz-progress {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brown-soft);
+  margin: 0 0 0.6rem;
+}
+
+.quiz-bar {
+  height: 4px;
+  background: var(--line);
+  margin-bottom: 1.75rem;
+}
+
+.quiz-bar-fill {
+  height: 100%;
+  background: var(--burgundy);
+  transition: width 0.3s;
+}
+
+.quiz-question {
+  margin-bottom: 1.25rem;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.quiz-option {
+  text-align: left;
+  padding: 1rem 1.25rem;
+  background: rgba(114, 47, 55, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--brown);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.quiz-option:hover:not(:disabled),
+.quiz-option:focus-visible {
+  background: rgba(114, 47, 55, 0.11);
+  border-color: var(--burgundy);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.quiz-option.is-correct {
+  opacity: 1;
+  background: #E3EDE1;
+  border-color: #4F7A4A;
+}
+
+.quiz-option.is-wrong {
+  opacity: 1;
+  background: #F3E0DE;
+  border-color: var(--burgundy);
+}
+
+.quiz-feedback {
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--burgundy);
+  background: rgba(114, 47, 55, 0.05);
+  margin-bottom: 1.5rem;
+}
+
+.quiz-feedback.is-correct {
+  border-left-color: #4F7A4A;
+}
+
+.quiz-feedback:focus {
+  outline: none;
+}
+
+.page-body .quiz-feedback p {
+  margin: 0 0 0.6rem;
+}
+
+.page-body .quiz-verdict {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+.quiz-feedback.is-correct .quiz-verdict {
+  color: #3E6439;
+}
+
+.page-body .quiz-answer {
+  font-weight: 500;
+}
+
+.quiz-more,
+.quiz-link {
+  color: var(--burgundy);
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.quiz-button {
+  padding: 0.75rem 1.5rem;
+  background: var(--burgundy);
+  color: var(--cream);
+  border: none;
+  border-radius: 999px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.quiz-button:hover,
+.quiz-button:focus-visible {
+  background: var(--brown);
+}
+
+.page-body .quiz-score-text {
+  font-size: 1.2rem;
+}
+
+.page-body .quiz-reminder {
+  font-size: 0.875rem;
+  color: var(--brown-soft);
+}
