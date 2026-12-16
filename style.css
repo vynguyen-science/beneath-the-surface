@@ -1337,3 +1337,27 @@ main {
   line-height: 1;
   cursor: pointer;
 }
+
+/* Collage beside the skin layers on the Science page */
+.science-figure {
+  margin: 1.5rem 0;
+  max-width: 340px;
+}
+
+.science-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 10px 26px rgba(57, 44, 41, 0.12);
+}
+
+.science-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--brown-soft);
+}
+
+.science-figure figcaption a {
+  color: var(--burgundy);
+  text-underline-offset: 3px;
+}
