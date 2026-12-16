@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gallery | Beneath the Surface</title>
-  <meta name="description" content="Artwork exploring skin, identity, and self-confidence.">
+  <meta name="description" content="Original collage artwork about skin, identity, and self-confidence.">
 
   <!-- Tab icon and link preview (how the site looks when shared) -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Beneath the Surface">
   <meta property="og:title" content="Gallery | Beneath the Surface">
-  <meta property="og:description" content="Artwork exploring skin, identity, and self-confidence.">
+  <meta property="og:description" content="Original collage artwork about skin, identity, and self-confidence.">
   <meta property="og:image" content="https://vynguyen-science.github.io/beneath-the-surface/hero.png.png">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -73,18 +73,40 @@
         </p>
       </div>
 
-      <div class="page-body">
+      <div class="page-body gallery-body">
         <p class="lead">
-          <span lang="en">This gallery will collect original artwork created for Beneath the Surface, each piece with a short note about its meaning.</span>
-          <span lang="vi">Thư viện này sẽ tập hợp các tác phẩm nghệ thuật được tạo ra cho Beneath the Surface, mỗi tác phẩm kèm một ghi chú ngắn về ý nghĩa của nó.</span>
+          <span lang="en">Original artwork created for Beneath the Surface. Each piece comes with a short note about its meaning.</span>
+          <span lang="vi">Các tác phẩm được tạo ra cho Beneath the Surface. Mỗi tác phẩm kèm một ghi chú ngắn về ý nghĩa của nó.</span>
         </p>
-        <p class="status">
-          <span lang="en">Coming soon</span>
-          <span lang="vi">Sắp ra mắt</span>
+
+        <div class="art-grid">
+          <figure class="art-card">
+            <button type="button" class="art-open" data-index="0" aria-label="Open artwork: Layers">
+              <img src="gallery-01.png" alt="Collage of three torn paper layers, light pink to deep rose, labeled epidermis, dermis and hypodermis, with a red hibiscus on the top layer" loading="lazy" width="1080" height="1350">
+            </button>
+            <figcaption>
+              <p class="art-title"><span lang="en">Layers</span><span lang="vi">Các lớp</span></p>
+              <p class="art-meta"><span lang="en">Digital collage, Canva, 2026</span><span lang="vi">Cắt dán kỹ thuật số, Canva, 2026</span></p>
+              <p class="art-caption"><span lang="en">I used to think skin was just one layer. Now I know it has three. Each layer holds its own story, and together they protect us every day.</span><span lang="vi">Trước đây, mình nghĩ da chỉ có một lớp. Bây giờ mình biết da có tận ba lớp. Mỗi lớp mang một câu chuyện riêng, và tất cả cùng làm nhiệm vụ bảo vệ chúng ta mỗi ngày.</span></p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="note">
+          <span lang="en">More artwork is on the way.</span>
+          <span lang="vi">Các tác phẩm mới sẽ sớm được thêm vào.</span>
         </p>
       </div>
 
     </section>
+
+    <!-- Large view when an artwork is clicked -->
+    <dialog class="art-viewer" id="art-viewer" aria-label="Artwork">
+      <button type="button" class="art-close" aria-label="Close">&times;</button>
+      <img src="" alt="">
+      <div class="art-viewer-text"></div>
+    </dialog>
+    <script src="gallery.js" defer></script>
   </main>
 
   <!-- ===== FOOTER ===== -->
