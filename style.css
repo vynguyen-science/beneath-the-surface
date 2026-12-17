@@ -1401,3 +1401,15 @@ main {
 .share-story-email:focus-visible {
   background: var(--brown);
 }
+
+.page-body .share-story-alt {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  color: var(--brown-soft);
+}
+
+.share-story-alt a {
+  color: var(--burgundy);
+  word-break: break-all;
+  text-underline-offset: 3px;
+}
