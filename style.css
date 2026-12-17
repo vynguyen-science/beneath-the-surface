@@ -1361,3 +1361,43 @@ main {
   color: var(--burgundy);
   text-underline-offset: 3px;
 }
+
+/* =========================================
+   19. STORIES: SHARE YOUR STORY
+   ========================================= */
+.share-story {
+  margin-top: 3rem;
+  padding: 1.75rem;
+  border-radius: 14px;
+  background: rgba(114, 47, 55, 0.06);
+  border: 1px solid var(--line);
+}
+
+.page-body .share-story p {
+  margin: 0 0 1rem;
+}
+
+.page-body .share-story-title {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin-bottom: 0.5rem !important;
+}
+
+.share-story-email {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  background: var(--burgundy);
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 500;
+  word-break: break-all;
+  transition: background-color 0.2s;
+}
+
+.share-story-email:hover,
+.share-story-email:focus-visible {
+  background: var(--brown);
+}
