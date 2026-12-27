@@ -1445,3 +1445,10 @@ main {
 .topic-sources a {
   color: var(--burgundy);
 }
+
+/* Why the chosen quiz answer was wrong */
+.page-body .quiz-note .quiz-wrong-why {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(114, 47, 55, 0.15);
+}

@@ -8,12 +8,14 @@ const QUESTIONS = [
     en: {
       q: "How many main layers does your skin have?",
       options: ["Two", "Three", "Five"],
-      why: "Skin has three main layers: the epidermis, the dermis, and the hypodermis."
+      why: "Skin has three main layers: the epidermis, the dermis, and the hypodermis.",
+      wrong: {"0": "Two is too few. It's easy to forget the hypodermis, the deepest layer beneath the epidermis and dermis.", "2": "Five is too many. Look at the “Layers” collage on the Science page: each color is one main layer, and there are three."}
     },
     vi: {
       q: "Da của bạn có mấy lớp chính?",
       options: ["Hai", "Ba", "Năm"],
-      why: "Da có ba lớp chính: biểu bì, trung bì và hạ bì."
+      why: "Da có ba lớp chính: biểu bì, trung bì và hạ bì.",
+      wrong: {"0": "Hai lớp là còn thiếu. Rất dễ quên hạ bì, lớp sâu nhất nằm dưới biểu bì và trung bì.", "2": "Năm lớp là quá nhiều. Xem tranh cắt dán “Layers” ở trang Khoa học: mỗi màu là một lớp chính, và chỉ có ba màu."}
     },
     source: "NIAMS (NIH)",
     answer: 1
@@ -23,12 +25,14 @@ const QUESTIONS = [
     en: {
       q: "Which layer is the one you can see and touch?",
       options: ["Epidermis", "Dermis", "Hypodermis"],
-      why: "The epidermis is the outermost layer. New skin cells are made at its bottom and slowly move up."
+      why: "The epidermis is the outermost layer. New skin cells are made at its bottom and slowly move up.",
+      wrong: {"1": "The dermis sits just beneath the epidermis, so we can't see or touch it directly.", "2": "The hypodermis is the deepest layer, far below the surface."}
     },
     vi: {
       q: "Lớp da nào là lớp chúng ta nhìn thấy và chạm vào được?",
       options: ["Biểu bì", "Trung bì", "Hạ bì"],
-      why: "Biểu bì là lớp ngoài cùng. Tế bào da mới được tạo ra ở đáy lớp này rồi dần đi lên."
+      why: "Biểu bì là lớp ngoài cùng. Tế bào da mới được tạo ra ở đáy lớp này rồi dần đi lên.",
+      wrong: {"1": "Trung bì nằm ngay dưới biểu bì, nên chúng ta không nhìn thấy hay chạm trực tiếp vào được.", "2": "Hạ bì là lớp sâu nhất, nằm xa bên dưới bề mặt da."}
     },
     source: "NIAMS (NIH)",
     answer: 0
@@ -38,12 +42,14 @@ const QUESTIONS = [
     en: {
       q: "Where are your oil glands and sweat glands?",
       options: ["Epidermis", "Dermis", "Hypodermis"],
-      why: "The dermis holds blood vessels, nerve endings, oil glands, and sweat glands."
+      why: "The dermis holds blood vessels, nerve endings, oil glands, and sweat glands.",
+      wrong: {"0": "The epidermis is where new skin cells are made. Oil and sweat reach it from the glands in the dermis below.", "2": "The hypodermis stores energy and connects the skin to muscles and bones. The glands sit above it, in the dermis."}
     },
     vi: {
       q: "Tuyến dầu và tuyến mồ hôi nằm ở lớp nào?",
       options: ["Biểu bì", "Trung bì", "Hạ bì"],
-      why: "Trung bì chứa mạch máu, đầu dây thần kinh, tuyến dầu và tuyến mồ hôi."
+      why: "Trung bì chứa mạch máu, đầu dây thần kinh, tuyến dầu và tuyến mồ hôi.",
+      wrong: {"0": "Biểu bì là nơi tạo ra tế bào da mới. Dầu và mồ hôi lên tới đây từ các tuyến nằm ở trung bì bên dưới.", "2": "Hạ bì dự trữ năng lượng và nối da với cơ và xương. Các tuyến nằm phía trên nó, ở trung bì."}
     },
     source: "NIAMS (NIH)",
     answer: 1
@@ -53,12 +59,14 @@ const QUESTIONS = [
     en: {
       q: "Which layer helps store energy and connects your skin to muscles and bones?",
       options: ["Epidermis", "Dermis", "Hypodermis"],
-      why: "The hypodermis is the deepest layer. It stores energy and connects the skin to what lies underneath."
+      why: "The hypodermis is the deepest layer. It stores energy and connects the skin to what lies underneath.",
+      wrong: {"0": "The epidermis is the outer layer that keeps renewing the surface of the skin. It doesn't store energy.", "1": "The dermis holds blood vessels, nerve endings, and glands. The layer that stores energy is the one beneath it."}
     },
     vi: {
       q: "Lớp nào giúp dự trữ năng lượng và nối da với cơ và xương?",
       options: ["Biểu bì", "Trung bì", "Hạ bì"],
-      why: "Hạ bì là lớp sâu nhất. Lớp này dự trữ năng lượng và nối da với phần bên dưới."
+      why: "Hạ bì là lớp sâu nhất. Lớp này dự trữ năng lượng và nối da với phần bên dưới.",
+      wrong: {"0": "Biểu bì là lớp ngoài cùng, liên tục làm mới bề mặt da. Lớp này không dự trữ năng lượng.", "1": "Trung bì chứa mạch máu, đầu dây thần kinh và các tuyến. Lớp dự trữ năng lượng là lớp nằm bên dưới nó."}
     },
     source: "NIAMS (NIH)",
     answer: 2
@@ -72,7 +80,8 @@ const QUESTIONS = [
         "Keeps water inside the body",
         "Sends signals to the brain"
       ],
-      why: "Melanin gives skin its color and helps protect it from the sun, but it cannot block all of the sun's effects on its own."
+      why: "Melanin gives skin its color and helps protect it from the sun, but it cannot block all of the sun's effects on its own.",
+      wrong: {"1": "Keeping water inside the body is a job of the skin as a whole, not of melanin.", "2": "Sending signals to the brain is the job of the nerve endings in the skin, not melanin."}
     },
     vi: {
       q: "Melanin có tác dụng gì?",
@@ -81,7 +90,8 @@ const QUESTIONS = [
         "Giữ nước bên trong cơ thể",
         "Gửi tín hiệu lên não"
       ],
-      why: "Melanin tạo màu da và giúp che chắn da khỏi ánh nắng, nhưng tự nó không thể chặn hết tác động của ánh nắng."
+      why: "Melanin tạo màu da và giúp che chắn da khỏi ánh nắng, nhưng tự nó không thể chặn hết tác động của ánh nắng.",
+      wrong: {"1": "Giữ nước bên trong cơ thể là việc của cả làn da, không phải của melanin.", "2": "Gửi tín hiệu lên não là việc của các đầu dây thần kinh trong da, không phải của melanin."}
     },
     source: "NIAMS (NIH)",
     answer: 0
@@ -95,7 +105,8 @@ const QUESTIONS = [
         "From the largest amount to the smallest",
         "From the most expensive to the cheapest"
       ],
-      why: "Ingredients are generally listed from most to least. If an advertised ingredient is near the end, there may be very little of it."
+      why: "Ingredients are generally listed from most to least. If an advertised ingredient is near the end, there may be very little of it.",
+      wrong: {"0": "Ingredients are not listed in alphabetical order. The order shows how much of each ingredient the product has.", "2": "Price has nothing to do with the order. Ingredients are listed by amount."}
     },
     vi: {
       q: "Trên nhãn sản phẩm chăm sóc da, thành phần thường được xếp…",
@@ -104,7 +115,8 @@ const QUESTIONS = [
         "Từ nhiều đến ít",
         "Từ đắt đến rẻ"
       ],
-      why: "Thành phần thường được xếp từ nhiều đến ít. Nếu thành phần được quảng cáo nằm gần cuối danh sách, có thể sản phẩm chỉ chứa rất ít chất đó."
+      why: "Thành phần thường được xếp từ nhiều đến ít. Nếu thành phần được quảng cáo nằm gần cuối danh sách, có thể sản phẩm chỉ chứa rất ít chất đó.",
+      wrong: {"0": "Thành phần không xếp theo bảng chữ cái. Thứ tự cho biết sản phẩm chứa nhiều hay ít mỗi chất.", "2": "Giá cả không liên quan đến thứ tự. Thành phần được xếp theo lượng."}
     },
     source: "FDA",
     answer: 1
@@ -118,7 +130,8 @@ const QUESTIONS = [
         "It is approved for sensitive skin",
         "There is no federal standard for it, so each company decides"
       ],
-      why: "There is no federal standard or definition for “hypoallergenic” in the U.S. Even products with this label can still cause a reaction."
+      why: "There is no federal standard or definition for “hypoallergenic” in the U.S. Even products with this label can still cause a reaction.",
+      wrong: {"0": "No label can promise that. Even products labeled “hypoallergenic” can still cause a reaction.", "1": "According to the FDA, there is no federal standard or definition for “hypoallergenic” or “for sensitive skin.”"}
     },
     vi: {
       q: "Một sản phẩm ghi “hypoallergenic”. Theo FDA, chữ này có nghĩa là gì?",
@@ -127,7 +140,8 @@ const QUESTIONS = [
         "Được chứng nhận dành cho da nhạy cảm",
         "Không có tiêu chuẩn chung nào, mỗi công ty tự quyết định"
       ],
-      why: "Ở Mỹ không có tiêu chuẩn hay định nghĩa chung nào cho chữ “hypoallergenic”. Sản phẩm ghi chữ này vẫn có thể gây phản ứng."
+      why: "Ở Mỹ không có tiêu chuẩn hay định nghĩa chung nào cho chữ “hypoallergenic”. Sản phẩm ghi chữ này vẫn có thể gây phản ứng.",
+      wrong: {"0": "Không nhãn nào hứa được điều đó. Ngay cả sản phẩm ghi “hypoallergenic” vẫn có thể gây phản ứng.", "1": "Theo FDA, ở Mỹ không có tiêu chuẩn hay định nghĩa chung nào cho “hypoallergenic” hay “for sensitive skin”."}
     },
     source: "FDA",
     answer: 2
@@ -141,7 +155,8 @@ const QUESTIONS = [
         "It is completely waterproof",
         "It lasts all day without reapplying"
       ],
-      why: "Broad spectrum sunscreen helps protect against both UVA and UVB rays. Not every sunscreen is broad spectrum, so look for these words."
+      why: "Broad spectrum sunscreen helps protect against both UVA and UVB rays. Not every sunscreen is broad spectrum, so look for these words.",
+      wrong: {"1": "No sunscreen is completely waterproof. “Water resistant” is a different label, and it must say whether it lasts 40 or 80 minutes.", "2": "“Broad spectrum” is about which rays a sunscreen helps block (UVA and UVB), not how long it lasts. Every sunscreen eventually washes off."}
     },
     vi: {
       q: "Chữ “broad spectrum” trên kem chống nắng có nghĩa là gì?",
@@ -150,7 +165,8 @@ const QUESTIONS = [
         "Chống nước hoàn toàn",
         "Hiệu quả cả ngày, không cần thoa lại"
       ],
-      why: "Kem chống nắng phổ rộng giúp bảo vệ khỏi cả tia UVA và UVB. Không phải kem nào cũng là phổ rộng, nên hãy tìm chữ này trên nhãn."
+      why: "Kem chống nắng phổ rộng giúp bảo vệ khỏi cả tia UVA và UVB. Không phải kem nào cũng là phổ rộng, nên hãy tìm chữ này trên nhãn.",
+      wrong: {"1": "Không có kem chống nắng nào chống nước hoàn toàn. “Water resistant” là một nhãn khác, và phải ghi rõ hiệu quả 40 hay 80 phút.", "2": "“Broad spectrum” nói về loại tia mà kem giúp chặn (UVA và UVB), không phải kem bền bao lâu. Kem nào rồi cũng sẽ bị trôi."}
     },
     source: "FDA",
     answer: 0
@@ -164,7 +180,8 @@ const QUESTIONS = [
         "It blocks exactly 50% of the sun",
         "It mainly tells the level of protection against UVB rays"
       ],
-      why: "SPF mainly tells how well a sunscreen protects against UVB rays. It is not a number of hours, and it is not a percentage."
+      why: "SPF mainly tells how well a sunscreen protects against UVB rays. It is not a number of hours, and it is not a percentage.",
+      wrong: {"0": "SPF is not a number of hours. SPF 50 does not mean you can stay in the sun for 50 hours.", "1": "SPF is not a percentage. SPF 50 does not mean 50% protection."}
     },
     vi: {
       q: "SPF 50 có nghĩa là gì?",
@@ -173,7 +190,8 @@ const QUESTIONS = [
         "Chặn đúng 50% ánh nắng",
         "Chủ yếu cho biết mức bảo vệ khỏi tia UVB"
       ],
-      why: "SPF chủ yếu cho biết mức bảo vệ khỏi tia UVB. SPF không phải là số giờ, và cũng không phải là phần trăm."
+      why: "SPF chủ yếu cho biết mức bảo vệ khỏi tia UVB. SPF không phải là số giờ, và cũng không phải là phần trăm.",
+      wrong: {"0": "SPF không phải là số giờ. SPF 50 không có nghĩa là được ở ngoài nắng 50 giờ.", "1": "SPF không phải là phần trăm. SPF 50 không có nghĩa là bảo vệ 50%."}
     },
     source: "FDA",
     answer: 2
@@ -187,7 +205,8 @@ const QUESTIONS = [
         "Twice a day to a small area, like the inside of your elbow, for 7 to 10 days",
         "Only if the label says “natural”"
       ],
-      why: "Test on a small area that won't be rubbed or washed off, twice a day for 7 to 10 days. If your skin reacts, wash it off and stop using it."
+      why: "Test on a small area that won't be rubbed or washed off, twice a day for 7 to 10 days. If your skin reacts, wash it off and stop using it.",
+      wrong: {"0": "Trying a new product on your whole face at once means a reaction could show up on your whole face. Test a small area first, for 7 to 10 days.", "2": "Even products labeled “natural” can cause a skin reaction, so it's a good idea to test every new product."}
     },
     vi: {
       q: "Học viện Da liễu Hoa Kỳ khuyên thử sản phẩm mới bằng cách thoa…",
@@ -196,7 +215,8 @@ const QUESTIONS = [
         "Ngày 2 lần lên một vùng da nhỏ, như khuỷu tay trong, trong 7 đến 10 ngày",
         "Chỉ khi nhãn ghi “natural” (tự nhiên)"
       ],
-      why: "Thử trên vùng da nhỏ không dễ bị cọ xát hay rửa trôi, ngày 2 lần, trong 7 đến 10 ngày. Nếu da có phản ứng, hãy rửa sạch và ngừng dùng."
+      why: "Thử trên vùng da nhỏ không dễ bị cọ xát hay rửa trôi, ngày 2 lần, trong 7 đến 10 ngày. Nếu da có phản ứng, hãy rửa sạch và ngừng dùng.",
+      wrong: {"0": "Thoa sản phẩm mới lên cả mặt ngay thì nếu bị phản ứng, cả mặt sẽ bị. Hãy thử trên vùng da nhỏ trước, trong 7 đến 10 ngày.", "2": "Ngay cả sản phẩm ghi “natural” (tự nhiên) vẫn có thể gây phản ứng trên da, nên sản phẩm mới nào cũng nên thử trước."}
     },
     source: "American Academy of Dermatology (AAD)",
     answer: 1
@@ -210,6 +230,7 @@ const TEXT = {
     answerIs: "The answer is:",
     noteTitle: "Skin science note",
     sourceLabel: "Source:",
+    whyNot: (opt) => `Why not “${opt}”?`,
     learnMore: "Read more on the Science page",
     next: "Next question",
     seeScore: "See my score",
@@ -245,6 +266,7 @@ const TEXT = {
     answerIs: "Đáp án đúng là:",
     noteTitle: "Góc kiến thức da liễu",
     sourceLabel: "Nguồn:",
+    whyNot: (opt) => `Vì sao không phải “${opt}”?`,
     learnMore: "Đọc thêm ở trang Khoa học",
     next: "Câu tiếp theo",
     seeScore: "Xem điểm của mình",
@@ -472,6 +494,10 @@ function render() {
     }
 
     const note = el("div", "quiz-note");
+    if (!right && content.wrong && content.wrong[state.chosen]) {
+      note.appendChild(el("p", "quiz-note-title", t.whyNot(content.options[state.chosen])));
+      note.appendChild(el("p", "quiz-note-text quiz-wrong-why", content.wrong[state.chosen]));
+    }
     note.appendChild(el("p", "quiz-note-title", `🩺 ${t.noteTitle}`));
     note.appendChild(el("p", "quiz-note-text", content.why));
     note.appendChild(el("p", "quiz-note-source", `${t.sourceLabel} ${item.source}`));
