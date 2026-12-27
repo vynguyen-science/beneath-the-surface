@@ -1413,3 +1413,35 @@ main {
   word-break: break-all;
   text-underline-offset: 3px;
 }
+
+/* Sources listed under each Science section */
+.topic-sources {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1.1rem;
+  background: rgba(114, 47, 55, 0.05);
+  border-left: 3px solid var(--burgundy);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.875rem;
+}
+
+.page-body .topic-sources-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.topic-sources ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.topic-sources li {
+  margin: 0.15rem 0;
+}
+
+.topic-sources a {
+  color: var(--burgundy);
+}
