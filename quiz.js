@@ -220,6 +220,48 @@ const QUESTIONS = [
     },
     source: "American Academy of Dermatology (AAD)",
     answer: 1
+  },
+  {
+    link: "science.html#melanin",
+    en: {"q": "Which enzyme is the most important one for making melanin?", "options": ["Tyrosinase", "Collagen", "Filaggrin"], "why": "Tyrosinase turns tyrosine into L-DOPA. This is the slowest step, so it controls the speed of melanin production.", "wrong": {"1": "Collagen is a protein in the dermis that UVA can damage. It isn’t the enzyme that makes melanin.", "2": "Filaggrin is a protein that natural moisturizing factors come from. It isn’t the enzyme that makes melanin."}},
+    vi: {"q": "Enzyme nào quan trọng nhất trong việc tạo melanin?", "options": ["Tyrosinase", "Collagen", "Filaggrin"], "why": "Tyrosinase biến tyrosine thành L-DOPA. Đây là bước chậm nhất, nên nó quyết định tốc độ tạo melanin.", "wrong": {"1": "Collagen là protein ở trung bì mà tia UVA có thể làm hỏng. Nó không phải enzyme tạo melanin.", "2": "Filaggrin là protein tạo ra các chất giữ ẩm tự nhiên. Nó không phải enzyme tạo melanin."}},
+    source: "D\u2019Mello et al. (2016); Maddodi et al. (2012)",
+    answer: 0
+  },
+  {
+    link: "science.html#melanin",
+    en: {"q": "Why does skin get darker after time in the sun?", "options": ["Melanocytes make more melanin to protect DNA", "Dust from the air builds up on the skin", "The skin cells are dying"], "why": "When skin is exposed to UV, melanocytes make more melanin. Inside skin cells, melanin forms a “cap” over the nucleus to shield DNA.", "wrong": {"1": "A tan comes from inside the skin, not from dust on top: melanocytes make more melanin.", "2": "A tan is the skin protecting itself, not a sign that cells are dying. Melanin forms a cap that shields DNA."}},
+    vi: {"q": "Vì sao da sạm đi sau khi ở ngoài nắng?", "options": ["Melanocyte tạo thêm melanin để bảo vệ DNA", "Bụi trong không khí bám lên da", "Tế bào da đang chết đi"], "why": "Khi da tiếp xúc với tia UV, melanocyte tạo thêm melanin. Trong tế bào da, melanin xếp thành một cái “mũ” che phía trên nhân để bảo vệ DNA.", "wrong": {"1": "Da sạm là do thay đổi bên trong da, không phải do bụi bám bên ngoài: melanocyte tạo thêm melanin.", "2": "Da sạm là cách da tự bảo vệ, không phải dấu hiệu tế bào đang chết. Melanin tạo thành cái mũ che chắn DNA."}},
+    source: "Maddodi et al. (2012)",
+    answer: 0
+  },
+  {
+    link: "science.html#barrier",
+    en: {"q": "In the “brick wall” model of the skin barrier, what is the mortar?", "options": ["Fats like ceramides and cholesterol", "Water", "Melanin"], "why": "The mortar is about 40 to 50% ceramides, 25% cholesterol, and 10 to 15% free fatty acids. The bricks are flattened skin cells called corneocytes.", "wrong": {"1": "Water is held inside the bricks by natural moisturizing factors. The mortar is made of fats.", "2": "Melanin gives skin its color. The mortar between the bricks is made of fats like ceramides and cholesterol."}},
+    vi: {"q": "Trong mô hình “bức tường gạch” của hàng rào da, “vữa” là gì?", "options": ["Chất béo như ceramide và cholesterol", "Nước", "Melanin"], "why": "Lớp vữa gồm khoảng 40 đến 50% ceramide, 25% cholesterol và 10 đến 15% axit béo tự do. Gạch là các tế bào sừng (corneocyte).", "wrong": {"1": "Nước được giữ bên trong viên gạch nhờ các chất giữ ẩm tự nhiên. Lớp vữa được làm từ chất béo.", "2": "Melanin tạo màu cho da. Lớp vữa giữa các viên gạch được làm từ chất béo như ceramide và cholesterol."}},
+    source: "Del Rosso et al. (2016)",
+    answer: 0
+  },
+  {
+    link: "science.html#uv",
+    en: {"q": "Which UV rays go deeper, down to the dermis?", "options": ["UVA", "UVB", "Neither: all UV stops at the surface"], "why": "UVA passes through the epidermis to the dermis, where it can damage collagen and elastin and make skin age early.", "wrong": {"1": "Most UVB is absorbed by the epidermis. It causes sunburn and damages DNA directly, but UVA goes deeper.", "2": "UV doesn’t stop at the surface. UVB reaches the epidermis, and UVA goes all the way to the dermis."}},
+    vi: {"q": "Loại tia UV nào đi sâu hơn, xuống tới trung bì?", "options": ["UVA", "UVB", "Không loại nào: tia UV chỉ dừng ở bề mặt"], "why": "UVA đi qua biểu bì xuống tới trung bì, nơi nó có thể làm hỏng collagen và elastin, khiến da lão hóa sớm.", "wrong": {"1": "UVB phần lớn bị biểu bì hấp thụ. Nó gây cháy nắng và làm hỏng DNA trực tiếp, nhưng UVA mới là tia đi sâu hơn.", "2": "Tia UV không dừng ở bề mặt. UVB vào tới biểu bì, còn UVA đi sâu xuống tận trung bì."}},
+    source: "Wang et al. (2014); Ansary et al. (2021)",
+    answer: 0
+  },
+  {
+    link: "science.html#lightening",
+    en: {"q": "According to the FDA, how many over-the-counter skin lightening products are FDA-approved in the U.S.?", "options": ["None", "Only the ones sold on big websites", "Only the ones labeled “natural”"], "why": "The FDA says there are no FDA-approved or legally marketed OTC skin lightening products. Some contain mercury or hydroquinone.", "wrong": {"1": "Products on the FDA’s warning list were sold on big sites too, like Amazon and Walmart.com.", "2": "“Natural” on a label doesn’t make a product safe or approved. The FDA says no OTC skin lightening product is approved."}},
+    vi: {"q": "Theo FDA, ở Mỹ có bao nhiêu sản phẩm làm trắng da không cần toa (OTC) được FDA chấp thuận?", "options": ["Không có sản phẩm nào", "Chỉ những sản phẩm bán trên các trang web lớn", "Chỉ những sản phẩm ghi “natural”"], "why": "FDA nói không có sản phẩm làm trắng da OTC nào được FDA chấp thuận hay được bán hợp pháp. Một số còn chứa thủy ngân hoặc hydroquinone.", "wrong": {"1": "Các sản phẩm trong danh sách cảnh báo của FDA cũng được bán trên trang lớn, như Amazon và Walmart.com.", "2": "Chữ “natural” trên nhãn không có nghĩa là an toàn hay được chấp thuận. FDA nói không có sản phẩm làm trắng da OTC nào được chấp thuận."}},
+    source: "FDA",
+    answer: 0
+  },
+  {
+    link: "science.html#acne",
+    en: {"q": "Which of these is one of the main steps in how acne forms?", "options": ["Skin cells and oil clog the opening of a hair follicle", "Melanin builds up inside the pores", "UVA rays make the oil glands bigger"], "why": "Skin cells build up at the opening of the hair follicle and, together with oil, form a plug called a comedo. The other steps are extra oil, bacteria, and inflammation.", "wrong": {"1": "Melanin gives skin its color. It isn’t what clogs pores: skin cells and oil are.", "2": "Oil glands make more oil when hormones called androgens stimulate them, not because of UVA."}},
+    vi: {"q": "Đâu là một trong những bước chính khiến mụn hình thành?", "options": ["Tế bào sừng và dầu làm tắc miệng nang lông", "Melanin tích tụ trong lỗ chân lông", "Tia UVA làm tuyến dầu to ra"], "why": "Tế bào sừng tích tụ ở miệng nang lông, cùng với dầu tạo thành nút gọi là comedo. Các bước còn lại là tiết nhiều dầu, vi khuẩn và viêm.", "wrong": {"1": "Melanin tạo màu cho da. Thứ làm tắc lỗ chân lông là tế bào sừng và dầu.", "2": "Tuyến dầu tiết nhiều dầu hơn khi bị hormone androgen kích thích, không phải do tia UVA."}},
+    source: "Kim & Kim (2024); Jin et al. (2023)",
+    answer: 0
   }
 ];
 
@@ -254,9 +296,9 @@ const TEXT = {
       "No worries: nobody's skin is perfect, and nobody's quiz is either! 😄"
     ],
     results: [
-      { min: 10, medal: "🏆", title: "Skin Science Superstar!", text: "A perfect score! You really know what lies beneath the surface." },
-      { min: 8, medal: "🌟", title: "Glowing Expert!", text: "Amazing work! Just a tiny bit more and you'll be perfect." },
-      { min: 5, medal: "🌸", title: "Rising Skin Scholar!", text: "Nice job! A quick look at the Science page will fill in the rest." },
+      { min: 16, medal: "🏆", title: "Skin Science Superstar!", text: "A perfect score! You really know what lies beneath the surface." },
+      { min: 13, medal: "🌟", title: "Glowing Expert!", text: "Amazing work! Just a tiny bit more and you'll be perfect." },
+      { min: 8, medal: "🌸", title: "Rising Skin Scholar!", text: "Nice job! A quick look at the Science page will fill in the rest." },
       { min: 0, medal: "🌱", title: "Fresh New Layer!", text: "Every expert starts somewhere. Your skin renews itself, and so can your score. Try again!" }
     ]
   },
@@ -290,9 +332,9 @@ const TEXT = {
       "Không sao đâu, da ai cũng có lúc nổi mụn, quiz ai cũng có câu sai! 😄"
     ],
     results: [
-      { min: 10, medal: "🏆", title: "Siêu sao khoa học làn da!", text: "Điểm tuyệt đối! Bạn thật sự hiểu những gì nằm bên dưới bề mặt." },
-      { min: 8, medal: "🌟", title: "Chuyên gia tỏa sáng!", text: "Quá giỏi! Chỉ thiếu một chút nữa là hoàn hảo." },
-      { min: 5, medal: "🌸", title: "Học giả làn da đang lên!", text: "Làm tốt lắm! Đọc nhanh trang Khoa học là bạn sẽ nắm hết phần còn lại." },
+      { min: 16, medal: "🏆", title: "Siêu sao khoa học làn da!", text: "Điểm tuyệt đối! Bạn thật sự hiểu những gì nằm bên dưới bề mặt." },
+      { min: 13, medal: "🌟", title: "Chuyên gia tỏa sáng!", text: "Quá giỏi! Chỉ thiếu một chút nữa là hoàn hảo." },
+      { min: 8, medal: "🌸", title: "Học giả làn da đang lên!", text: "Làm tốt lắm! Đọc nhanh trang Khoa học là bạn sẽ nắm hết phần còn lại." },
       { min: 0, medal: "🌱", title: "Một lớp da mới!", text: "Ai cũng phải bắt đầu từ đâu đó. Da còn tự tái tạo được, điểm của bạn cũng vậy. Thử lại nhé!" }
     ]
   }
