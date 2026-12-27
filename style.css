@@ -1385,7 +1385,8 @@ main {
   margin-bottom: 0.5rem !important;
 }
 
-.share-story-email {
+.share-story-email,
+.page-body .share-story-email {
   display: inline-block;
   padding: 0.7rem 1.3rem;
   border-radius: 999px;
@@ -1393,12 +1394,15 @@ main {
   color: var(--cream);
   text-decoration: none;
   font-weight: 500;
-  word-break: break-all;
+  text-align: center;
   transition: background-color 0.2s;
 }
 
 .share-story-email:hover,
-.share-story-email:focus-visible {
+.share-story-email:focus-visible,
+.page-body .share-story-email:hover,
+.page-body .share-story-email:focus-visible {
+  color: var(--cream);
   background: var(--brown);
 }
 
